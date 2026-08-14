@@ -39,6 +39,18 @@ app.get('/', (req, res) => {
   });
 });
 
+app.get('/api/users', async (req, res) => {
+  try {
+    const users = await User.find().select('-password');
+
+    res.json(users);
+  } catch (err) {
+    res.status(500).json({
+      error: err.message
+    });
+  }
+});
+
 const PORT = 5000;
 
 const MONGO_URI =
